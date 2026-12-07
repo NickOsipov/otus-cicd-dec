@@ -64,4 +64,5 @@ jobs:
             fi
             cd ${{ env.PROJECT_DIR }}
             uv --version
+            uv sync
             uv run inv deploy
