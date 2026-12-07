@@ -71,5 +71,5 @@ deploy:
       cd ${PROJECT_DIR}
       git pull origin main
       uv sync
-      uv run inv deploy
+      bash scripts/entrypoint.sh
       EOF
