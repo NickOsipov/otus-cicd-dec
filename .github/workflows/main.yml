@@ -56,8 +56,12 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
+            # Non-interactive SSH skips .bashrc, so uv from ~/.local/bin is invisible.
+            if [ -f "$HOME/.local/bin/env" ]; then
+              . "$HOME/.local/bin/env"
+            else
+              export PATH="$HOME/.local/bin:$PATH"
+            fi
             cd ${{ env.PROJECT_DIR }}
-            ls -lah
-            pwd
             uv --version
             uv run inv deploy
