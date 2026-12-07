@@ -1,0 +1,11 @@
+[project]
+name = "otus-cicd-dec"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = "==3.12.8"
+dependencies = [
+    "streamlit==1.68.0",
+    "pandas==3.1.2"
+]
+
