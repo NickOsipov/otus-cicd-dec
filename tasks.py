@@ -1,0 +1,19 @@
+from invoke import task
+
+@task
+def linters(c):
+    c.run("isort --profile black src tests", pty=True)
+    c.run("black src tests", pty=True)
+    c.run("ruff check src tests", pty=True)
+
+@task
+def test(c):
+    c.run("pytest --cov=src tests", pty=True)
+
+@task
+def security(c):
+    c.run("bandit -r src", pty=True)
+
+@task
+def pre_commit(c):
+    c.run("pre-commit run --all-files", pty=True)

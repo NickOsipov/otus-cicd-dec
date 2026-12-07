@@ -19,7 +19,7 @@ jobs:
           uv sync
       - name: Linters
         run: |
-          make linters
+          uv run inv linters
 
   tests:
     runs-on: ubuntu-latest
@@ -31,7 +31,7 @@ jobs:
           uv sync
       - name: Tests
         run: |
-          make test
+          uv run inv test
 
   security:
     runs-on: ubuntu-latest
@@ -43,4 +43,4 @@ jobs:
           uv sync
       - name: Security
         run: |
-          make security
+          uv run inv security
