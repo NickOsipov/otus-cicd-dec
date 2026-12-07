@@ -57,4 +57,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
             cd ${{ env.PROJECT_DIR }}
+            ls -lah
+            pwd
+            uv --version
             uv run inv deploy
