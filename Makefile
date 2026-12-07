@@ -1,13 +1,13 @@
 test:
-	pytest --cov=src tests
+	PYTHONPATH=. uv run pytest --cov=src tests
 
 linters:
-	isort --profile black src tests
-	black src tests
-	ruff check src tests
+	PYTHONPATH=. uv run isort --profile black src tests
+	PYTHONPATH=. uv run black src tests
+	PYTHONPATH=. uv run ruff check src tests
 
 security:
-	bandit -r src
+	PYTHONPATH=. uv run bandit -r src
 
 pre-commit:
-	pre-commit run --all-files
+	PYTHONPATH=. uv run pre-commit run --all-files
