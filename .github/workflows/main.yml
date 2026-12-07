@@ -63,6 +63,6 @@ jobs:
               export PATH="$HOME/.local/bin:$PATH"
             fi
             cd ${{ env.PROJECT_DIR }}
-            uv --version
+            git pull origin main
             uv sync
             uv run inv deploy

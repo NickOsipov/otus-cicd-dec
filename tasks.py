@@ -20,6 +20,5 @@ def pre_commit(c):
 
 @task
 def deploy(c):
-    c.run("git pull origin main", pty=True)
     c.run("bash scripts/entrypoint.sh", pty=True)
 
