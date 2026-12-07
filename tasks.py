@@ -17,3 +17,9 @@ def security(c):
 @task
 def pre_commit(c):
     c.run("pre-commit run --all-files", pty=True)
+
+@task
+def deploy(c):
+    c.run("git pull origin main", pty=True)
+    c.run("uv sync", pty=True)
+    c.run("bash scripts/entrypoint.sh", pty=True)

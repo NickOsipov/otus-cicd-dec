@@ -1,12 +1,12 @@
 name: CI/CD
 
-
 on:
   push:
     branches:
       - main
 
-# jobs: linters, tests, security
+env:
+  PROJECT_DIR: /home/ubuntu/projects/otus-cicd-dec
 
 jobs:
   linters:
@@ -44,3 +44,16 @@ jobs:
       - name: Security
         run: |
           uv run inv security
+
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd ${{ env.PROJECT_DIR }}
+            uv run inv deploy

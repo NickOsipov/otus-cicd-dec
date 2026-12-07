@@ -1,3 +1,10 @@
 #!/bin/bash
 
-streamlit run src/app.py
+PID=$(pgrep -f "streamlit run src/app.py")
+if [ -n "$PID" ]; then
+    kill $PID
+fi
+
+nohup streamlit run src/app.py > app.log 2>&1 &
+
+echo "Application started with PID: $!"
