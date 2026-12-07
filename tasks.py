@@ -8,7 +8,7 @@ def linters(c):
 
 @task
 def test(c):
-    c.run("pytest --cov=src tests", pty=True)
+    c.run("PYTHONPATH=. pytest --cov=src tests", pty=True)
 
 @task
 def security(c):
