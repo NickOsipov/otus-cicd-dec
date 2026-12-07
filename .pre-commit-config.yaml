@@ -1,0 +1,36 @@
+fail_fast: true
+
+repos:
+  - repo: local
+    hooks:
+      - id: isort
+        name: isort
+        entry: .venv/bin/isort
+        args: [--profile, black, src, tests]
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: black
+        name: black
+        entry: .venv/bin/black
+        args: [src, tests]
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: ruff
+        name: ruff
+        entry: .venv/bin/ruff
+        args: [check, src, tests]
+        language: system
+        types: [python]
+        pass_filenames: false
+
+      - id: bandit
+        name: bandit
+        entry: .venv/bin/bandit
+        args: [-r, src]
+        language: system
+        types: [python]
+        pass_filenames: false
