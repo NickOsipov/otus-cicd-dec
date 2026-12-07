@@ -71,5 +71,5 @@ deploy:
       cd ${PROJECT_DIR}
       git pull origin main
       uv sync
-      bash scripts/entrypoint.sh
+      PYTHONPATH=. bash scripts/entrypoint.sh
       EOF
