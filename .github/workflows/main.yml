@@ -6,7 +6,7 @@ on:
       - main
 
 env:
-  PROJECT_DIR: /home/ubuntu/projects/otus-cicd-dec
+  PROJECT_DIR: /home/ubuntu/otus-cicd-dec
 
 jobs:
   linters:
@@ -46,6 +46,7 @@ jobs:
           uv run inv security
 
   deploy:
+    needs: [linters, tests, security]
     runs-on: ubuntu-latest
     steps:
       - name: Deploy
