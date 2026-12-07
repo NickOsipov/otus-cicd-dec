@@ -1,0 +1,75 @@
+stages:
+  - check
+  - deploy
+
+variables:
+  PROJECT_DIR: /home/ubuntu/otus-cicd-dec
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+default:
+  image: ubuntu:latest
+
+# CI/CD variables (Settings → CI/CD → Variables):
+#   SSH_HOST, SSH_USER, SSH_PRIVATE_KEY
+# SSH_PRIVATE_KEY can be a Variable (key text) or a File (path to the key).
+
+.uv:
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends curl ca-certificates
+    - curl -LsSf https://astral.sh/uv/install.sh | sh
+    - . "$HOME/.local/bin/env"
+    - uv sync
+
+linters:
+  extends: .uv
+  stage: check
+  script:
+    - uv run inv linters
+
+tests:
+  extends: .uv
+  stage: check
+  script:
+    - uv run inv test
+
+security:
+  extends: .uv
+  stage: check
+  script:
+    - uv run inv security
+
+deploy:
+  stage: deploy
+  needs:
+    - linters
+    - tests
+    - security
+  before_script:
+    - apt-get update && apt-get install -y --no-install-recommends openssh-client
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    - ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+    - |
+      if [ -f "$SSH_PRIVATE_KEY" ]; then
+        chmod 400 "$SSH_PRIVATE_KEY"
+        export SSH_KEY_OPT="-i $SSH_PRIVATE_KEY"
+      else
+        eval "$(ssh-agent -s)"
+        echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+        export SSH_KEY_OPT=""
+      fi
+  script:
+    - |
+      ssh $SSH_KEY_OPT -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" bash -s << EOF
+      if [ -f "\$HOME/.local/bin/env" ]; then
+        . "\$HOME/.local/bin/env"
+      else
+        export PATH="\$HOME/.local/bin:\$PATH"
+      fi
+      cd ${PROJECT_DIR}
+      git pull origin main
+      uv sync
+      uv run inv deploy
+      EOF
