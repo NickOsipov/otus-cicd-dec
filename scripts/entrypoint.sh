@@ -1,5 +1,7 @@
 #!/bin/bash
 
+export PYTHONPATH=.
+
 PID=$(pgrep -f "streamlit run src/app.py")
 if [ -n "$PID" ]; then
     kill $PID
