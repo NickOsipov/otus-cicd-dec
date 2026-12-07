@@ -14,5 +14,3 @@ df = load_data()
 st.scatter_chart(df, x="total_bill", y="tip", color="smoker")
 
 st.write(df.head())
-
-st.write(df.tail())
