@@ -1,8 +1,13 @@
-import pandas as pd
+"""
+Streamlit app for visualizing tips in a restaurant.
+"""
+
 import streamlit as st
+
+from src.data import load_data
 
 st.title("Чаевые в ресторане: сумма счёта vs чаевые")
 
-df = pd.read_csv("https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv")
+df = load_data()
 
 st.scatter_chart(df, x="total_bill", y="tip", color="smoker")
