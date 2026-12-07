@@ -1,3 +1,6 @@
+test:
+	pytest --cov=src tests
+
 linters:
 	ruff check src tests
 	black src tests
