@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feature
 
 env:
   PROJECT_DIR: /home/ubuntu/otus-cicd-dec
